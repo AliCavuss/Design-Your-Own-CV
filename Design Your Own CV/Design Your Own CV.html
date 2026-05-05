@@ -1,0 +1,632 @@
+<html>
+    <head>
+        <title> CV Oluşturma Sitesi </title>
+        <style>
+            * {
+              box-sizing: border-box;
+              margin: 0;
+              padding: 0;  
+            }
+            body{
+                font-family: "Times New Roman" ,serif;
+                background-color: #aaa;
+            }
+            .CV-Sayfasi
+            {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                
+            }
+            .column1
+            {
+                border-right: 1px solid #555; 
+                padding: 10px;
+                overflow-y: auto;
+            }
+            .column2
+            {
+                width: 25%;
+                background: #d3d3d3;
+            }
+            .column3
+            {
+                width: 20%;
+                background: #e1e1e1;
+            }
+            .column4
+            {
+                width: 55%;
+                background: #ccc;
+                border-right: none;
+            }
+            h3
+            {
+                border: 1px solid #888;
+                padding: 8px;
+                margin-bottom: 12px;
+            }
+            fieldset
+            {
+                border : 1px solid #888;
+                padding: 8px;
+                margin-bottom: 8px;
+            }
+            label
+            {
+                font-size: 12px;
+                margin-top:4px;
+                display: block;
+            }
+            legend
+            {
+                font-weight: bold;
+                font-size: 13px;
+            }
+            input[type="text"],
+            input[type="email"],
+            input[type="tel"],
+            textarea,
+            textarea
+            {
+                width: 100%;
+                padding: 4px;
+                margin-top: 2px;
+                font-size: 12px;
+            }
+            select
+            {
+                width: 100%;
+                padding : 4px;
+                margin-top: 2px;
+                font-size :12px;
+            }
+            .inline
+            {
+                width: 48%;
+                display :inline-block;
+            }
+
+            .cv-onizleme
+            {
+                height: 100%;
+                width: 100%;
+                background: #b10000;
+                position: relative;
+                display: flex;
+            }
+            .cv-c2
+            {
+                width: 35%;
+                background: #7e0000;
+                color: #000;
+                padding: 20px 10px 20px 10px;
+                position: relative;
+            }
+            .cv-title
+            {
+                font-size: 14px;
+                font-weight: bold;
+                padding-bottom: 3px;
+                margin-top: 18px;
+                border-bottom: 2px solid #000;
+            }
+            .cv-content
+            {
+                font-size: 12px;
+                margin-top: 4px;
+            }
+            .cv-content ul
+            {
+                list-style-type: disc;
+                padding-left: 5px;
+                margin-left: 20px;
+            }
+            .cv-content li
+            {
+                font-size: 12px;
+                margin-bottom: 2px;
+            }
+            .cv-c4
+            {
+                background: #e01c1c;
+                width: 65%;
+                padding-top: 80px;
+                position: relative;
+            }
+            .cv-head
+            {
+                top:0;
+                left: 0;
+                position: absolute;
+                width: 100%;
+                height: 90px;
+                background: #3a3a3a;
+                align-items: center;
+                justify-content: center;
+                display: flex;
+                flex-direction: column;
+                color: #ffffff;
+                text-align: center;
+            }
+            .cv-name
+            {
+                font-size: 28px;
+                letter-spacing: 2px;
+            }
+            .cv-title2
+            {
+                font-size: 16px;
+            }
+            .cv-inner-sag
+            {
+                padding: 120px 30px 30px 30px;
+                font-size: 13px;
+            }
+            .cv-inner-sag .cv-title
+            {
+                margin-top: 20px;
+            }
+            .foto-area
+            {
+                width: 180px;
+                height: 180px;
+                border-radius: 50%;
+                border: 2px solid #000;
+                margin: 0 auto 20px auto;
+                align-items: center;
+                justify-content: center;
+                font-size: 14px;
+                text-align: center;
+                display: flex;
+                background: #b10000;
+            }
+            .cv-content p,
+            .cv-content li
+            {
+                overflow-wrap: break-word;
+                word-wrap: break-word;
+                white-space: normal;
+            }
+            .cv-c2 .cv-section
+            {
+                margin-bottom: 180px;
+            }
+            .cv-inner-sag .cv-section
+            {
+                margin-bottom: 180px;
+            }
+            .cv-iletisim
+            {
+                margin-bottom: 130px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="CV-Sayfasi">
+            <div class = "column1 column2">
+            <h3> Metin İçerikleri </h3>
+            <fieldset>
+                <legend> İsim Kutusu </legend>
+                <label> Ad Soyad: </label>
+                <input type="text" id="inputName" placeholder="Ad Soyad">
+                <label> Ünvan: </label>
+                <input type ="text" id="inputUnvan" placeholder="Ünvan">
+            </fieldset>
+
+            <fieldset>
+                <legend> İletişim Bilgileri </legend>
+                <label> Telefon: </label>
+                <input type="tel" id = "inputPhone">
+                <label> Mail: </label>
+                <input type="email" id = "inputMail">
+                <label> Web: </label>
+                <input type="text" id="inputWeb">
+                <label> Adres: </label>
+                <textarea id = "inputAdres"> </textarea>
+            </fieldset>
+
+            <fieldset>
+                <legend> Eğitim Bilgileri </legend>
+                <label> Açıklama: </label>
+                <textarea id = "inputEducationInfo"> </textarea>
+
+                <label> Okul Sayısı: </label>
+                <select id = "EducationAmount">
+                    <option value ="0"> Seçiniz </option>
+                    <option value = "1"> 1</option>
+                    <option value = "2"> 2</option>
+                    <option value = "3"> 3</option>
+                </select>
+                <div id = "EducationInputs"></div>
+            </fieldset>
+
+            <fieldset>
+                <legend> Yetenekler </legend>
+                <label> Genel Açıklama: </label>
+                <textarea id = "inputSkills"> </textarea>
+                <label> Yetenek Sayısı: </label>
+                <select id ="SkillsAmount">
+                    <option value = "0"> Seçiniz </option>
+                    <option value = "1"> 1 </option>
+                    <option value = "2"> 2 </option>
+                    <option value = "3"> 3 </option>
+                </select>
+                
+                <div id="skillsInputs"> </div>
+            </fieldset>
+
+            <fieldset>
+                <legend> Hakkımda </legend>
+                <label> Açıklama: </label>
+                <textarea id = "inputAboutMe"> </textarea>
+            </fieldset>
+            
+            <fieldset>
+                <legend> İş Deneyimi </legend>
+                <label> Açıklama: </label>
+                <textarea id = "inputWorkExp"> </textarea>
+            </fieldset>
+            </div>
+
+
+            <div class = "column1 column3">
+                <h3> Görünüş </h3>
+
+                <fieldset>
+                    <legend> Renkler </legend>
+
+                    <label> Arka Plan Rengi: </label>
+                    <input type="color" id="arkaplanRengi" value="#b10000">
+
+                    <label> Sol Kolon Rengi </label>
+                    <input type="color" id= "solKolonRengi" value="#7e0000">
+
+                    <label> İsim Kutusu Rengi:</label>
+                    <input type="color" id="isimkutusuRengi" value ="#ffffff">
+
+                    <label> İsim Kutusu Yazı Rengi </label>
+                    <input type="color" id ="isimkutusuYaziRengi" value =#ffffff>
+                </fieldset>
+
+                <fieldset>
+                    <legend> Yazı Tipi </legend>
+                    <label> Yazı Tipi: </label>
+                    <select id = "yaziTipi">
+                        <option value="'Times New Roman',serif"> Times New Roman </option>
+                        <option value="'Courier New',monospace"> Courier New</option>
+                        <option value="'Lucida Handwriting',cursive"> Lucida Handwriting</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <legend> FOTOĞRAF </legend>
+                    <label> Fotoğraf Çerçevesi Şekli: </label>
+                    <select id="fotosekli">
+                        <option value ="circle"> Daire </option>
+                        <option value ="square"> Kare </option>
+                        <option value ="rect"> Dikdörtgen</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <legend> Başlık Altı Çizgileri</legend>
+                    <label> Çizgi Rengi: </label>
+                    <input type="color" id="CizgiRengi" value="#000000">
+                    <label> Çizgi Şekli :</label>
+                    <select id="CizgiSekli">
+                        <option value="solid"> Düz </option>
+                        <option value="dashed"> Çizgili</option>
+                        <option value="dotted"> Noktalı</option>
+                    </select>
+                </fieldset>
+            </div>
+            
+
+            <div class="column1 column4 ">
+                <div class="cv-onizleme" id="cvOnizleme">
+                    <div class="cv-c2" id="cvc2">
+                        <div class="foto-area" id="fotoarea">
+
+                        </div>
+                        <div class="cv-iletisim">
+                            <div class="cv-title"> İLETİŞİM</div>
+                            <div class="cv-content">
+                                <ul>
+                                    <li id="cvPhone"> (Telefon) </li>
+                                    <li id="cvMail"> (Mail) </li>   
+                                    <li id ="cvWeb"> (Web) </li>
+                                    <li id ="cvAdres"> (Adres) </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-section">
+                            <div class="cv-title"> EĞİTİM </div>
+                            <div class="cv-content">
+                                <p id="cv-egitimi-descp"> (Açıklama) </p>
+                                <ul id="cvEduList"> </ul>
+                            </div>
+                        </div>
+                        <div class="cv-section">
+                            <div class="cv-title"> YETENEKLER</div>
+                            <div class="cv-content">
+                                <p id="cvYetenek-descp"> (AÇIKLAMA)</p>
+                                <ul id="cvYetenekListesi"> </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cv-c4" id ="cv-C4">
+                        <div class ="cv-head" id ="cvHead">
+                            <div class="cv-name" id = "cvName"> {AD SOYAD}</div>
+                            <div class="cv-title2" id ="cvTitle2"> {UNVAN}</div>
+                        </div>
+                        <div class="cv-inner-sag">
+                            <div class="cv-section">
+                                <div class="cv-title"> HAKKIMDA </div>
+                                <div class="cv-content">
+                                    <p id="cvHakkımda"> (Açıklama) </p>
+                                </div>
+                            </div>
+
+                            <div class="cv-section">
+                                <div class="cv-title"> İŞ DENEYİMİ </div>
+                                <div class="cv-content">
+                                    <p id="cvDeneyim"> (AÇIKLAMA) </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function TextInput(inputId, reasonId, holderText)
+                {
+                    const input= document.getElementById(inputId);
+                    const reason = document.getElementById(reasonId);
+
+                    if(!input || ! reason) 
+                        return;
+
+                        reason.textContent = holderText;
+
+                        input.addEventListener("input", () => 
+                        {
+                            const value = input.value.trim();
+                            reason.textContent = value || holderText;
+                        } );
+                }
+                TextInput("inputName", "cvName", "{AD SOYAD}");
+                TextInput("inputUnvan", "cvTitle2", "{UNVAN}");
+
+                TextInput("inputPhone", "cvPhone", "(Telefon)");
+                TextInput("inputMail", "cvMail", "(Mail)");
+                TextInput("inputWeb", "cvWeb", "(Web)");
+                TextInput("inputAdres", "cvAdres", "(Adres)");
+
+                TextInput("inputEducationInfo", "cv-egitimi-descp","(Açıklama)");
+                TextInput("inputSkills", "cvYetenek-descp", "(Açıklama)");
+                TextInput("inputAboutMe", "cvHakkımda", "(Açıklama)");
+                TextInput("inputWorkExp", "cvDeneyim", "(Açıklama)");
+
+                const educationSelection = document.getElementById("EducationAmount");
+                const educationInputs = document.getElementById("EducationInputs");
+                const cvEducationList = document.getElementById("cvEduList");
+
+                if (educationSelection)
+                {
+                    educationSelection.addEventListener("change", () => 
+                    {
+                        const amount = parseInt(educationSelection.value, 10) || 0;
+                        educationInputs.innerHTML = "";
+                        cvEducationList.innerHTML = "";
+
+                        for(let x =1; x <= amount; x++)
+                        {
+                            const wrap = document.createElement("div");
+                            wrap.style.marginTop = "6px";
+
+                            const label1 = document.createElement("label");
+                            label1.textContent = "Okul " + x + " Adı: ";
+
+                            const inpName = document.createElement("input");
+                            inpName.type = "text";
+
+                            const label2 = document.createElement("label");
+                            label2.textContent = "Okul " + x + " Açıklama: ";
+
+                            const inputDescription = document.createElement("input");
+                            inputDescription.type="text";
+
+                            wrap.appendChild(label1);
+                            wrap.appendChild(inpName);
+                            wrap.appendChild(label2);
+                            wrap.appendChild(inputDescription);
+                            educationInputs.appendChild(wrap);
+
+                            const liName = document.createElement("li");
+                            const liDesc = document.createElement("li");
+
+                            liName.textContent = "Okul " + x;
+                            liDesc.textContent  = "";
+                            liDesc.style.marginLeft = "15px";   // açıklamayı biraz içeri al
+
+                            cvEducationList.appendChild(liName);
+                            cvEducationList.appendChild(liDesc);
+
+                            inpName.addEventListener("input", () => {
+                            liName.textContent = inpName.value || ("Okul " + x);
+                    });
+
+                            inputDescription.addEventListener("input", () => {
+                            liDesc.textContent = inputDescription.value;
+});
+                        }
+                    } );
+                }
+
+                const skillSelection = document.getElementById("SkillsAmount");
+                const skillsInputs = document.getElementById("skillsInputs");
+                const cvSkillList = document.getElementById("cvYetenekListesi");
+
+                if(skillSelection)
+                {
+                    skillSelection.addEventListener("change", () => 
+                    {
+                        const amount = parseInt(skillSelection.value, 10) || 0;
+                        skillsInputs.innerHTML = "";
+                        cvSkillList.innerHTML = "";
+
+                        for (let x =1; x <= amount; x++)
+                        {
+                            const wrap = document.createElement("div");
+                            wrap.style.marginTop = "6px";
+
+                            const label1 = document.createElement("label");
+                            label1.textContent = x + " .Yetenek :";
+
+                            const inpName = document.createElement("input");
+                            inpName.type = "text";
+
+                            const label2 = document.createElement("label");
+                            label2.textContent = x + " .Yetenek Açıklama :";
+
+                            const inputDescription = document.createElement("input");
+                            inputDescription.type = "text";
+
+                            wrap.appendChild(label1);
+                            wrap.appendChild(inpName);
+                            wrap.appendChild(label2);
+                            wrap.appendChild(inputDescription);
+                            skillsInputs.appendChild(wrap);
+
+                            const liSkill = document.createElement("li");
+                            const liSkillDesc = document.createElement("li");
+
+                            liSkill.textContent = "Yetenek " + x;
+                            liSkillDesc.textContent = "";
+                            liSkillDesc.style.marginLeft = "15px"; // açıklama içerden gelsin
+
+                            cvSkillList.appendChild(liSkill);
+                            cvSkillList.appendChild(liSkillDesc);
+
+
+                            inpName.addEventListener("input", () => {
+                            liSkill.textContent = inpName.value || ("Yetenek " + x);
+                    });
+
+inputDescription.addEventListener("input", () => {
+    liSkillDesc.textContent = inputDescription.value;
+});
+                        }
+                    });
+                }
+                const cvWrapper = document.getElementById("cvOnizleme");
+                const leftColumn = document.getElementById("cvc2");
+                const head = document.getElementById("cvHead");
+                const photoArea = document.getElementById("fotoarea");
+                const titles = document.querySelectorAll(".cv-title");
+                const rightColumn = document.getElementById("cv-C4")
+
+                const inputBgColor = document.getElementById("arkaplanRengi");
+                const inputleftColumnColor = document.getElementById("solKolonRengi");
+                const inputNameBoxColor = document.getElementById("isimkutusuRengi");
+                const inputNameTextColor =document.getElementById("isimkutusuYaziRengi");
+
+                const selectFont = document.getElementById  ("yaziTipi");
+                const inputCizgiRengi = document.getElementById ("CizgiRengi");
+                const selectCizgiSekliRengi = document.getElementById("CizgiSekli");
+                const selectPhoto = document.getElementById("fotosekli");
+
+                if (inputBgColor && rightColumn) {
+                    inputBgColor.addEventListener("input", () => 
+                {
+                    rightColumn.style.backgroundColor = inputBgColor.value;
+                } ); 
+                }
+
+                if (inputleftColumnColor && leftColumn)
+                {
+                    inputleftColumnColor.addEventListener("input", () => 
+                {
+                    leftColumn.style.backgroundColor = inputleftColumnColor.value;
+                } );
+                }
+
+                if (inputNameBoxColor && head)
+                {
+                    inputNameBoxColor.addEventListener("input", () => 
+                {
+                    head.style.backgroundColor = inputNameBoxColor.value;
+                } );
+                }
+
+                if(selectFont && cvWrapper)
+                {
+                    selectFont.addEventListener("change", () => 
+                {
+                    cvWrapper.style.fontFamily = selectFont.value;
+                } );
+                }
+                if (inputNameTextColor)
+                {
+                    inputNameTextColor.addEventListener("input", () => 
+                {
+                    const color = inputNameTextColor.value;
+                    document.getElementById("cvName").style.color = color;
+                    document.getElementById("cvTitle2").style.color = color;
+                } );
+                }
+
+                function updateCizgi()
+                {
+                    if(!titles)
+                        return;
+                    const color = inputCizgiRengi ? inputCizgiRengi.value: "#000000";
+                    const style = selectCizgiSekliRengi ? selectCizgiSekliRengi.value :"solid";
+                    titles.forEach(c => 
+                {
+                    c.style.borderBottomColor = color;
+                    c.style.borderBottomStyle = style;
+                } );
+                }
+
+                if (inputCizgiRengi)
+                    inputCizgiRengi.addEventListener("input", updateCizgi);
+                if (selectCizgiSekliRengi) 
+                    selectCizgiSekliRengi.addEventListener("change", updateCizgi);
+                updateCizgi();
+
+                if (selectPhoto && photoArea)
+                {
+                    selectPhoto.addEventListener("change", () => 
+                {
+                    const p = selectPhoto.value;
+
+                    if (p === "circle")
+                    {
+                        photoArea.style.width = "180px";
+                        photoArea.style.height = "180px";
+                        photoArea.style.borderRadius = "50%";
+                    }
+                    else if ( p === "square")
+                    {
+                        photoArea.style.width = "180px";
+                        photoArea.style.height = "180px";
+                        photoArea.style.borderRadius = "0";
+                    }
+                    else if ( p === "rect")
+                    {
+                        photoArea.style.width = "220px";
+                        photoArea.style.height = "140px";
+                        photoArea.style.borderRadius = "0";
+                    }
+                });
+                }
+                
+            </script>
+
+    </body>
+</html>
